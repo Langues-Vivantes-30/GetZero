@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Get Zero</title>
+
+<style>
+/* --- BODY --- */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f0f4ff;
+    margin: 5px;
+    color: #333;
+}
+
+/* --- TITRE --- */
+h1 {
+    text-align: center;
+    font-size: 28px;
+    margin-bottom: 10px;
+    color: #1a237e;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+}
+
+/* --- TOP SECTION --- */
+.top {
+    display: flex;
+    gap: 15px;
+}
+
+/* TIMER / NUMBERS */
+.timer, .total {
+    border-radius: 8px;
+    background: #ffffff;
+    padding: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+}
+
+.numbers {
+    border-radius: 8px;
+    background: #89d07b;
+    padding: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+}
+
+.timer h3, .numbers h3 {
+    font-size: 18px;
+    color: #303f9f;
+    margin-bottom: 5px;
+}
+
+
+#time {
+    font-size: 32px;
+    color: #3f51b5;
+    margin: 5px 0;
+    text-align: center;
+    font-weight: bold;
+}
+
+/* INPUTS */
+input[type=number] {
+    width: 45px;
+    font-size: 14px;
+    padding: 3px;
+    margin-right: 4px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+}
+
+/* BUTTONS */
+button {
+    background-color: #3f51b5;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 5px 8px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background-color: #303f9f;
+}
+
+/* --- COLUMNS --- */
+.columns {
+    display: flex;
+    margin-top: 10px;
+    gap: 10px;
+}
+
+.col {
+    background: #ffffff;
+    padding: 10px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+}
+
+/* LEFT / CENTER / RIGHT WIDTHS */
+.left { width: 33%; }
+.center { width: 34%; }
+.right { width: 33%; }
+.timer { width: 33%;}
+.numbers { width: 34%;}
+.total { width: 33%;}
+
+/* --- SECTIONS --- */
+.section {
+    border: 1px solid #c5cae9;
+    border-radius: 6px;
+    padding: 4px;
+    margin-bottom: 10px;
+    background: #e8eaf6;
+}
+
+/* HEADINGS IN SECTIONS */
+.section h3, .section h4 {
+    font-size: 16px;
+    color: #1a237e;
+    margin-bottom: 4px;
+}
+
+/* CHECKBOXES / RADIOS */
+input[type=checkbox], input[type=radio] {
+    transform: scale(1.2);
+    margin-right: 4px;
+}
+
+/* CALCULATOR */
+.calc-display {
+    width: 97%;
+    height: 45px;
+    font-size: 35px;
+    padding: 3px;
+    margin-bottom: 5px;
+    border-radius: 4px;
+    border: 1px solid #c5cae9;
+    text-align: right;
+    background: #f9f9ff;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+}
+
+.grid button {
+    font-size: 18px;
+    border-radius: 4px;
+    background: #7986cb;
+    padding: 5px;
+}
+
+.grid button:hover {
+    background: #5c6bc0;
+    transform: scale(1.03);
+}
+
+/* NUMBERS DISPLAY */
+#numbersDisplay {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    font-size: 30px;
+    font-weight: bold;
+    color: #283593;
+}
+
+/* FEEDBACK / SCORE */
+#attempt1, #attempt2, #gap1, #gap2, #gapTotal, #dm1, #dm2, #dmTotal, #total {
+    font-size: 16px;
+    color: #1a237e;
+    margin: 2px 0;
+    font-weight: 500;
+}
+
+/* HIGHLIGHT TOTAL */
+#total {
+    font-size: 20px;
+    font-weight: bold;
+    color: #d32f2f;
+}
+
+/* SMALL SPACING */
+label {
+    margin-bottom: 3px;
+    display: block;
+    font-size: 20px;
+}
+
+input[type=number], select {
+    font-size: 14px;
+}
+
+/* --- SCROLL / OVERFLOW FIX --- */
+body, html {
+    overflow-x: hidden;
+}
+
+/* --- NOUVELLES RÈGLES POUR COLONNE GAUCHE --- */
+
+.left label {
+    font-size: 20px;      /* taille du texte plus grande */
+    margin-bottom: 2px 0;
+    line-height: 1.2;
+    display: flex;         /* aligne checkbox et texte sur la même ligne */
+    align-items: center;   /* centre verticalement la case et le texte */
+    gap: 5px;             /* espace entre la case et le texte */
+}
+
+.op-row {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    align-items: center;
+    font-size: 6px;      /* texte un peu plus grand pour lisibilité */
+}
+
+.op-row label input[type=checkbox] {
+    transform: scale(1.2);  /* coche plus visible */
+    margin: 0;              /* supprime marges inutiles */
+}
+
+.section label {
+    margin: -5px 0;
+    line-height: 1.2;
+}
+
+.timer h3, .numbers h3 {
+    font-size: 18px;   /* avant 18px */
+    margin-bottom: 2px;
+}
+
+#time {
+    font-size: 22px;   /* avant 32px */
+    margin: 2px 0;
+}
+
+/* Réduction globale des espacements verticaux */
+h1, h2, h3, h4, p, div {
+    margin-top: 2px;
+    margin-bottom: 2px;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>Get Zero !</h1>
+
+<div class="top">
+
+<div class="timer">
+<h3>Timer</h3>
+<input id="min" type="number" value="02" style="width:50px;">
+<input id="sec" type="number" value="00" style="width:50px;">
+<h2 id="time">00:00</h2>
+<button onclick="startTimer()">Start</button>
+<button onclick="stopTimer()">Stop</button>
+<button onclick="resetTimer()">Reset</button>
+</div>
+
+<div class="numbers">
+<h3>Numbers</h3>
+<div id="numbersDisplay"></div>
+<h2>Target: <span id="targetDisplay">?</span></h2>
+</div>
+
+<div class="total">
+<h2>Total: <span id="total">0</span></h2>
+<button onclick="resetAll()">Reset all</button>
+</div>
+
+</div>
+
+<div class="columns">
+
+<div class="col left">
+<div class="section">
+
+<h3>Options</h3>
+
+<label><input type="checkbox" id="end9"> ...9 numbers</label><br>
+<label><input type="checkbox" id="decimal"> decimal numbers</label><br>
+<label><input type="checkbox" id="tens"> tens (10,20...)</label><br>
+<label><input type="checkbox" id="pack25"> multiples of 25</label><br>
+
+<h4>Operations</h4>
+<div class="op-row">
+  <label><input type="checkbox" class="op" value="+"> +</label>
+  <label><input type="checkbox" class="op" value="-"> -</label>
+  <label><input type="checkbox" class="op" value="*"> ×</label>
+  <label><input type="checkbox" class="op" value="/"> ÷</label>
+</div>
+
+<h4>Numbers count</h4>
+<input id="count" type="number" min="4" max="7" value="5">
+
+<br><br>
+<button onclick="generate()">OK</button>
+
+</div>
+</div>
+
+<div class="col center">
+<div class="section">
+
+<h3>Calculator</h3>
+
+<input id="calc" class="calc-display" readonly>
+<div class="grid" id="calcButtons"></span></div>
+</div>
+
+<div class="section">
+<h3>Attempts</h3>
+<div id="attempt1"></div>
+<div id="attempt2"></div>
+
+
+</div>
+</div>
+
+<div class="col right">
+
+<div class="section">
+<h3>Score</h3>
+<div>Gap 1: <span id="gap1">-</span></div>
+<div>Gap 2: <span id="gap2">-</span></div>
+<div>Total gap: <span id="gapTotal">-</span></div>
+</div>
+
+<div class="section">
+<h3>Duplicates / Missing</h3>
+<div>Attempt 1: <span id="dm1">-</span></div>
+<div>Attempt 2: <span id="dm2">-</span></div>
+<div>Total: <span id="dmTotal">-</span></div>
+</div>
+
+<div class="section">
+<h3>Strategies</h3>
+<label><input type="radio" name="strat" value="0"> Different (0)</label><br>
+<label><input type="radio" name="strat" value="1"> Similar (1)</label><br>
+<label><input type="radio" name="strat" value="2"> Almost same (2)</label>
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+// GLOBAL
+let numbers=[], target=0, attempts=[], operations=[];
+let justCalculated = false;
+
+// TIMER
+let timer=null;
+let timeLeft=0;
+
+function updateTimerDisplay(){
+  let mm = Math.floor(timeLeft/60);
+  let ss = timeLeft%60;
+
+  document.getElementById("time").innerText =
+    String(mm).padStart(2,"0") + ":" + String(ss).padStart(2,"0");
+}
+
+function startTimer(){
+
+  let m = +document.getElementById("min").value || 0;
+  let s = +document.getElementById("sec").value || 0;
+
+  timeLeft = m*60 + s;
+
+  updateTimerDisplay();
+
+  clearInterval(timer);
+
+  timer = setInterval(()=>{
+
+    timeLeft--;
+
+    if(timeLeft < 0){
+      clearInterval(timer);
+      return;
+    }
+
+    updateTimerDisplay();
+
+  },1000);
+}
+
+function stopTimer(){
+  clearInterval(timer);
+}
+
+function resetTimer(){
+  clearInterval(timer);
+  timeLeft = 0;
+  updateTimerDisplay();
+}
+
+// FORMAT
+function formatNumber(n){
+  let val = Math.round(n * 10) / 10; // 1 décimale max
+  return val.toString().replace(".", ",");
+}
+
+// GENERATE
+function generate(){
+
+  numbers=[];
+  attempts=[];
+
+  operations = [...document.querySelectorAll(".op:checked")].map(e=>e.value);
+  let count = +document.getElementById("count").value;
+
+  let useDecimal = document.getElementById("decimal").checked;
+  let useEnd9 = document.getElementById("end9").checked;
+  let useTens = document.getElementById("tens").checked;
+  let use25 = document.getElementById("pack25").checked;
+
+  let types = ["normal"];
+  if(useEnd9) types.push("end9");
+  if(useTens) types.push("tens");
+  if(use25) types.push("25");
+
+  for(let i=0;i<count;i++){
+
+    if(useDecimal && i<2){
+      let n = (Math.floor(Math.random()*9)+1) + 0.1*Math.floor(Math.random()*10);
+      numbers.push(Number(n.toFixed(1)));
+      continue;
+    }
+
+    let type = types[Math.floor(Math.random()*types.length)];
+
+    if(type==="end9") numbers.push(9 + 10*Math.floor(Math.random()*9));
+    else if(type==="tens") numbers.push(10*(Math.floor(Math.random()*9)+1));
+    else if(type==="25") numbers.push(25*(Math.floor(Math.random()*4)+1));
+    else numbers.push(Math.floor(Math.random()*9)+1);
+  }
+
+  // DISPLAY NUMBERS
+  let container = document.getElementById("numbersDisplay");
+  container.innerHTML="";
+  numbers.forEach((n,i)=>{
+    let s=document.createElement("span");
+    s.innerText=formatNumber(n);
+    container.appendChild(s);
+    if(i<numbers.length-1){
+      let d=document.createElement("span");
+      d.innerText="-";
+      container.appendChild(d);
+    }
+  });
+
+  // TARGET
+target = Math.floor(Math.random()*480)+20;
+
+if(useDecimal){
+    if(Math.random() < 0.7){ // 70% de chance d'avoir un décimal
+        let decimal = Math.floor(Math.random()*9)+1; // 1 à 9
+        target = target + decimal/10;
+    }
+}
+
+  document.getElementById("targetDisplay").innerText=formatNumber(target);
+
+  updateDisplay();
+}
+
+// CALCULATOR
+let expr="";
+
+function add(v){
+
+  // Si on vient de faire "=" → on repart de zéro
+  if(justCalculated){
+    expr = "";
+    justCalculated = false;
+  }
+
+  if("+-*/".includes(v) && "+-*/".includes(expr.slice(-1))) return;
+
+  expr += v;
+
+  document.getElementById("calc").value = expr.replace(/\*/g, "x");
+}
+
+function clearCalc(){
+  expr="";
+  document.getElementById("calc").value="";
+}
+
+function calculate(){
+  try{
+    let r = eval(expr.replace(",","."));
+    attempts.push({expr,result:r});
+
+    expr = r.toString();
+    document.getElementById("calc").value = formatNumber(r);
+    justCalculated = true;
+
+    updateDisplay();
+  }catch{}
+}
+
+// DUPLICATES / MISSING
+function computeDM(expression){
+  let used = expression.match(/\d+(\.\d+)?/g) || [];
+  used = used.map(Number);
+
+  let score=0;
+  let temp=[...numbers];
+
+  used.forEach(n=>{
+    let i=temp.indexOf(n);
+    if(i>-1) temp.splice(i,1);
+    else score++;
+  });
+
+  score += temp.length;
+
+  return score;
+}
+
+// DISPLAY
+function updateDisplay(){
+
+  let g1=0,g2=0,dm1=0,dm2=0;
+
+  if(attempts[0]){
+    g1=Math.abs(attempts[0].result-target);
+    dm1=computeDM(attempts[0].expr);
+    document.getElementById("attempt1").innerText =
+      "Attempt 1: "+attempts[0].expr+" = "+formatNumber(attempts[0].result);
+  }
+
+  if(attempts[1]){
+    g2=Math.abs(attempts[1].result-target);
+    dm2=computeDM(attempts[1].expr);
+    document.getElementById("attempt2").innerText =
+      "Attempt 2: "+attempts[1].expr+" = "+formatNumber(attempts[1].result);
+  }
+
+  document.getElementById("gap1").innerText = attempts[0]?formatNumber(g1):"-";
+  document.getElementById("gap2").innerText = attempts[1]?formatNumber(g2):"-";
+  document.getElementById("gapTotal").innerText = formatNumber(g1+g2);
+
+  document.getElementById("dm1").innerText = attempts[0]?dm1:"-";
+  document.getElementById("dm2").innerText = attempts[1]?dm2:"-";
+  document.getElementById("dmTotal").innerText = dm1+dm2;
+
+  let strat = document.querySelector('input[name="strat"]:checked');
+  let s = strat ? Number(strat.value) : 0;
+
+  document.getElementById("total").innerText =
+    formatNumber(g1+g2+dm1+dm2+s);
+}
+
+function backspace(){
+  expr = expr.slice(0, -1); // enlève le dernier caractère
+  document.getElementById("calc").value = expr.replace(/\*/g, "x");
+}
+
+// RESET
+function resetAll(){
+  attempts=[];
+  expr="";
+  clearCalc();
+
+  // 🔥 reset affichage Attempts
+  document.getElementById("attempt1").innerText = "";
+  document.getElementById("attempt2").innerText = "";
+
+  updateDisplay();
+}
+
+// STRATEGY LIVE UPDATE
+document.querySelectorAll('input[name="strat"]').forEach(r=>{
+  r.addEventListener("change", updateDisplay);
+});
+
+// BUTTONS
+let layout = [
+  ["7","8","9","+"],
+  ["4","5","6","-"],
+  ["1","2","3","*"],
+  ["0",".","=","/"],
+  ["(",")","←","C"]
+];
+
+let container = document.getElementById("calcButtons");
+container.innerHTML="";
+
+layout.forEach(row=>{
+  row.forEach(b=>{
+
+    let btn = document.createElement("button");
+
+    if(b===""){
+      btn.disabled = true;
+      btn.style.visibility="hidden";
+    }else{
+      btn.innerText = b;
+
+      if(b==="C") btn.onclick = clearCalc;
+      else if(b==="=") btn.onclick = calculate;
+      else if(b==="←") btn.onclick = backspace;
+      else btn.onclick = ()=>add(b === "x" ? "*" : b);
+    }
+
+    container.appendChild(btn);
+  });
+});
+</script>
+
+</body>
+</html>
